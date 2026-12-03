@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Calculator</title>
+
+  <!-- React & ReactDOM CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  
+  <!-- Babel Standalone CDN (to compile JSX in the browser) -->
+ <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* Center the calculator on the screen */
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #121212;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Main calculator body */
+    .calculator {
+      background-color: #1e1e24;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      width: 300px;
+    }
+
+    /* Display screen */
+    .box {
+      background-color: #2b2b36;
+      color: #ffffff;
+      font-size: 2.2rem;
+      font-weight: 500;
+      text-align: right;
+      padding: 20px 15px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      min-height: 45px;
+      overflow-x: auto;
+      word-wrap: break-word;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 4-column button grid */
+    .num {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    /* Base button styling */
+    button {
+      background-color: #32323e;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      padding: 18px 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background-color: #40404f;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* Special button colors */
+    .btn-operator {
+      background-color: #ff9f0a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-operator:hover {
+      background-color: #ffb340;
+    }
+
+    .btn-clear, .btn-action {
+      background-color: #4a4a58;
+      color: #ff6b6b;
+    }
+
+    .btn-equals {
+      background-color: #30d158;
+      grid-row: span 2;
+    }
+
+    .btn-equals:hover {
+      background-color: #4cd964;
+    }
+
+    .btn-zero {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React; 
+
+    const App = () => {
+      const [num, setNum] = useState("");
+
+      const handleCalculate = () => {
+        try {
+          setNum(eval(num).toString());
+        } catch {
+          setNum("Error");
+        }
+      };
+
+      return (
+        <div className="calculator">
+          <div className="box">
+            {num || "0"}
+          </div>
+          
+          <div className="num">
+            <button className="btn-clear" onClick={() => setNum("")}>C</button>
+            <button className="btn-action" onClick={() => setNum(prev => prev.slice(0, -1))}>DEL</button>
+            <button className="btn-operator" onClick={() => setNum(prev => prev + "/")}>/</button>
+            <button className="btn-operator" onClick={() => setNum(prev => prev + "*")}>*</button>
+
+            <button onClick={() => setNum(prev => prev + "7")}>7</button>
+            <button onClick={() => setNum(prev => prev + "8")}>8</button>
+            <button onClick={() => setNum(prev => prev + "9")}>9</button>
+            <button className="btn-operator" onClick={() => setNum(prev => prev + "-")}>-</button>
+
+            <button onClick={() => setNum(prev => prev + "4")}>4</button>
+            <button onClick={() => setNum(prev => prev + "5")}>5</button>
+            <button onClick={() => setNum(prev => prev + "6")}>6</button>
+            <button className="btn-operator" onClick={() => setNum(prev => prev + "+")}>+</button>
+
+            <button onClick={() => setNum(prev => prev + "1")}>1</button>
+            <button onClick={() => setNum(prev => prev + "2")}>2</button>
+            <button onClick={() => setNum(prev => prev + "3")}>3</button>
+            <button className="btn-equals" onClick={handleCalculate}>=</button>
+
+            <button className="btn-zero" onClick={() => setNum(prev => prev + "0")}>0</button>
+            <button onClick={() => setNum(prev => prev + ".")}>.</button>
+          </div>
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
